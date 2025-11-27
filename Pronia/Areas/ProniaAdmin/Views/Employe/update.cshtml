@@ -1,0 +1,59 @@
+﻿@model Employe
+<div class="content-wrapper">
+          <div class="row">
+           
+            <div class="col-12 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Basic form elements</h4>
+                  <p class="card-description">
+                    Basic form elements
+                  </p>
+                  <form class="forms-sample" enctype="multipart/form-data"  method="post">
+                    <div class="form-group">
+                      <label asp-for="Name">Title</label>
+                      <input asp-for="Name" class="form-control"  placeholder="Name">
+                   <span asp-validation-for="Name" class="text-danger"></span>
+                  </div>
+               
+                 
+                     
+                    <div class="form-group">
+                      <label asp-for="Surname">SubTitle</label>
+                      <input asp-for="Surname" class="form-control"  placeholder="Surname">
+                   <span asp-validation-for="Surname" class="text-danger"></span>
+                  </div>
+                   <div class="form-group">
+                      <label asp-for="Message">SubTitle</label>
+                      <input asp-for="Message" class="form-control"  placeholder="Message">
+                   <span asp-validation-for="Message" class="text-danger"></span>
+                  </div>
+               
+                   
+                 
+                    <div class="form-group">
+                      <label asp-for="Photo">Photo</label>
+                      <input asp-for="Photo" class="form-control"  placeholder="Photo">
+                   <span asp-validation-for="Photo" class="text-danger"></span>
+                  </div>
+               
+                   
+                  
+                    <div class="form-group">
+                      <label asp-for="PositionId">PHoto</label>
+                      <select asp-for="PositionId"  asp-items="new SelectList(ViewBag.Position,nameof(Positions.Id),nameof(Positions.Name))">
+                          <option>Select For</option>
+                      </select>
+                    
+                   <span asp-validation-for="PositionId" class="text-danger"></span>
+                  </div>
+               
+                   
+                 
+               
+                    <button  type="submit" class="btn btn-primary me-2">Submit</button>
+                    <button class="btn btn-light">Cancel</button>
+                  </form>
+                </div>
+              </div>
+            </div>

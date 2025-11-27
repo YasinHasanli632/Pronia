@@ -1,0 +1,111 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Pronia.DAL;
+using Pronia.Models;
+
+namespace Pronia.Areas.ProniaAdmin.Controllers
+{
+    [Area("ProniaAdmin")]
+    public class TagController : Controller
+    {
+       
+        private readonly AppDbContext _context;
+
+        public TagController(AppDbContext context)
+        {
+            _context = context;
+        }
+        public async Task<IActionResult> Index()
+        {
+            List<Tag> tag = await _context.Tags.Include(p => p.ProductTags).ToListAsync();
+
+
+
+            return View(tag);
+        }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(Tag tag)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View();
+            }
+            bool result = await _context.Tags.AnyAsync(c => c.Name.Trim().ToLower() == tag.Name.Trim().ToLower());
+            if (result)
+            {
+                ModelState.AddModelError("Name", "Bu adda category var");
+                return View(tag);
+            }
+
+
+            await _context.Tags.AddAsync(tag);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Update(int? id)
+        {
+            if (id == null || id < 1) return BadRequest();
+
+
+            Tag existed = await _context.Tags.FirstOrDefaultAsync(c=>c.Id==id);
+            if (existed == null)
+            {
+                return NotFound();
+            }
+            return View(existed);
+        } 
+
+        [HttpPost]
+
+        public async Task<IActionResult> Update(int? id, Tag tag)
+        {
+            if (id == null || id < 1) return BadRequest();
+
+            Tag existed = await _context.Tags.FirstOrDefaultAsync(c => c.Id == id);
+
+            if (existed == null) return NotFound();
+
+            if (!ModelState.IsValid)
+            {
+                return View(existed);
+            }
+            if (existed.Name == tag.Name)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            bool result = await _context.Tags.AnyAsync(c => c.Name.Trim().ToLower() == tag.Name.Trim().ToLower() && c.Id != tag.Id);
+            if (result)
+            {
+                ModelState.AddModelError("Name", "Bu adda category var");
+                return View(existed);
+            }
+            existed.Name = tag.Name;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+
+
+        }
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null || id < 1) return BadRequest();
+
+            Tag existed = await _context.Tags.FirstOrDefaultAsync(c => c.Id == id);
+
+            if (existed == null) return NotFound();
+
+            _context.Tags.Remove(existed);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+
+        }
+    }
+}

@@ -1,0 +1,53 @@
+﻿@using Pronia.ViewModels;
+ @model RegisterVM
+
+<div class="col-lg-6 pt-5 pt-lg-0">
+                <form method="post">
+                  <div class="login-form">
+                    <h4 class="login-title">Register</h4>
+                    <div class="row">
+                     
+                      <div class="col-md-6 col-12">
+                        <label asp-for="Name">Name</label>
+                        <input asp-for="Name" placeholder="Last Name" />
+                      <span asp-validation-for="Name">Name</span>
+                    </div>
+                      <div class="col-md-12">
+                        <label asp-for="Surname">Surname</label>
+                        <input asp-for="Surname" placeholder="Last Name" />
+                      <span asp-validation-for="Surname">Name</span>
+                      </div>
+                      <div class="col-md-6">
+                         <label asp-for="Username">Username</label>
+                        <input asp-for="Username" placeholder="Last Name" />
+                      <span asp-validation-for="Username">Name</span>
+                      </div>
+                         <div class="col-md-6">
+                         <label asp-for="Email">Email</label>
+                        <input asp-for="Email" placeholder="Last Name" />
+                      <span asp-validation-for="Email">Name</span>
+                      </div>
+                      <div class="col-md-6">
+                         <label asp-for="Pasword">Pasword</label>
+                        <input asp-for="Pasword" placeholder="Last Name" />
+                      <span asp-validation-for="Pasword">Name</span>
+                      </div>
+                      <div class="col-md-6">
+                         <label asp-for="ConfirmPasword">ConfirmPasword</label>
+                        <input asp-for="ConfirmPasword" placeholder="Last Name" />
+                      <span asp-validation-for="ConfirmPasword">Name</span>
+                      </div>
+                      <div style="color:red" asp-validation-summary="ModelOnly">
+
+                      </div>
+                      <div class="col-12">
+                        <button type="submit"
+                          class="btn btn-custom-size lg-size btn-pronia-primary"
+                        >
+                          Register
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
